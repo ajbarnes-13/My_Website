@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /*.pdf$
+
+Sitemap: https://alicebarnes.vercel.app/sitemap.xml

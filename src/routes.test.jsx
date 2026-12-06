@@ -1,0 +1,85 @@
+import { render, screen } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
+import { RouterProvider, createMemoryRouter } from 'react-router';
+import { describe, expect, it } from 'vitest';
+import { render as prerender } from './entry-server';
+import { collectPaths, notFoundPath, routes } from './routes';
+
+const pagePaths = collectPaths(routes);
+
+function renderAt(path) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] });
+  return render(<RouterProvider router={router} />);
+}
+
+describe('route tree', () => {
+  it('collects every concrete page path', () => {
+    expect(pagePaths).toEqual([
+      '/',
+      '/portfolio',
+      '/portfolio/dr-meow-meow',
+      '/portfolio/dr-meow-meow/requirements',
+      '/portfolio/dr-meow-meow/database',
+      '/resume',
+    ]);
+  });
+
+  it.each(pagePaths)('%s renders exactly one h1 inside main', (path) => {
+    renderAt(path);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole('main')).toContainElement(screen.getByRole('heading', { level: 1 }));
+  });
+
+  it('renders the not-found page for unknown URLs', () => {
+    renderAt('/does-not-exist');
+    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
+  });
+
+  it('marks the current main-nav link', () => {
+    renderAt('/resume');
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    expect(nav.querySelector('[aria-current="page"]')).toHaveTextContent('Resume');
+  });
+
+  it('gives icon-only social links an accessible name', () => {
+    renderAt('/');
+    // jsdom drops the space before "(opens…"; real browsers keep it (checked in e2e).
+    for (const label of ['GitHub', 'LinkedIn']) {
+      const name = new RegExp(`^${label} ?\\(opens in new tab\\)$`);
+      expect(screen.getByRole('link', { name })).toBeInTheDocument();
+    }
+  });
+});
+
+describe('pre-rendering', () => {
+  it.each(pagePaths)('%s gets its own title and canonical URL', async (path) => {
+    const { head } = await prerender(path);
+    expect(head).toMatch(/<title>.+ \| Alice Barnes<\/title>/);
+    expect(head).toContain(
+      `<link rel="canonical" href="https://alicebarnes.vercel.app${path === '/' ? '/' : path}" />`,
+    );
+  });
+
+  it('marks the 404 page noindex', async () => {
+    const { head, html } = await prerender(notFoundPath);
+    expect(head).toContain('<meta name="robots" content="noindex" />');
+    expect(html).toContain('Page not found');
+  });
+
+  it('never puts the email address in static HTML', async () => {
+    const { html } = await prerender('/resume');
+    expect(html).not.toMatch(/@gmail\.com|mailto:/);
+  });
+
+  it('renders the home page JSON-LD', async () => {
+    const { head } = await prerender('/');
+    expect(head).toContain('<script type="application/ld+json">');
+    expect(head).toContain('"@type":"Person"');
+  });
+
+  it('is stable for hydration (same markup twice)', () => {
+    const router = createMemoryRouter(routes, { initialEntries: ['/'] });
+    const markup = () => renderToString(<RouterProvider router={router} />);
+    expect(markup()).toBe(markup());
+  });
+});

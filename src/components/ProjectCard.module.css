@@ -1,0 +1,20 @@
+.project {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (width >= 40rem) {
+  .project {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+}
+
+.image {
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.title {
+  margin-bottom: var(--space-1);
+}

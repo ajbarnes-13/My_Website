@@ -1,0 +1,30 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+build
+*.local
+
+# Test & audit output
+coverage
+playwright-report
+test-results
+.lighthouseci
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.sw?
+
+# Local tool settings
+.claude/settings.local.json
+.env
+.env.*
