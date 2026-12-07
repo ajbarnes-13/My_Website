@@ -47,7 +47,7 @@ src/
   data/          Content and constants: site info, projects, resume (edit these to update the site)
   pages/         One component per route; meta.js holds each page's <title> and description
   layouts/       RootLayout (header, main, footer) and ProjectLayout (case-study tabs)
-  components/    Reusable UI: ExternalLink, PillNav, Diagram, ProjectCard, ContactEmail…
+  components/    Reusable UI: ExternalLink, PillNav, Diagram, ProjectCard, ResumeActions…
   hooks/         useHydrated, useRouteChangeEffects (title, focus and canonical on navigation)
   styles/        global.css: tokens, base styles, utilities, print styles
   routes.jsx     Route tree (single source of truth for URLs)

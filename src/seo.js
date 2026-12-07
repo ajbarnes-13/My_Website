@@ -70,11 +70,5 @@ export const personJsonLd = {
   name: site.name,
   jobTitle: site.role,
   url: `${site.url}/`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Lawrence',
-    addressRegion: 'KS',
-    addressCountry: 'US',
-  },
   sameAs: Object.values(site.social).map((s) => s.url),
 };

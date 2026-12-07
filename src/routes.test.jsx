@@ -66,7 +66,7 @@ describe('pre-rendering', () => {
     expect(html).toContain('Page not found');
   });
 
-  it('never puts the email address in static HTML', async () => {
+  it('never puts an email address in static HTML', async () => {
     const { html } = await prerender('/resume');
     expect(html).not.toMatch(/@gmail\.com|mailto:/);
   });

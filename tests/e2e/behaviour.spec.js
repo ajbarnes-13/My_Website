@@ -101,16 +101,13 @@ test.describe('keyboard and assistive tech', () => {
 });
 
 test.describe('resume', () => {
-  test('email address is only available after hydration', async ({ page, request }) => {
+  test('exposes no email address and shows the print action', async ({ page, request }) => {
     const html = await (await request.get('/resume')).text();
-    expect(html).not.toContain('@gmail.com');
+    expect(html).not.toMatch(/@gmail.com|mailto:/);
 
     await page.goto('/resume');
     await waitForHydration(page);
-    await expect(page.getByRole('link', { name: /Email me/ })).toHaveAttribute(
-      'href',
-      /^mailto:.+@.+/,
-    );
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Print this page' })).toBeVisible();
   });
 

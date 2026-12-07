@@ -7,7 +7,7 @@
 :root {
   color-scheme: light dark;
 
-  /* Palette: forest greens with a warm fox-orange accent */
+  /* Palette: forest greens */
   --green-950: #08140d;
   --green-900: #0f2e1d;
   --green-800: #134d2a;
@@ -16,7 +16,6 @@
   --green-200: #b5e4c2;
   --green-100: #e1f0e4;
   --green-50: #f3f7f2;
-  --fox-500: #d9622b; /* decorative only, never text */
 
   /* Semantic roles: light theme */
   --color-bg: var(--green-50);
@@ -36,7 +35,6 @@
   --color-chrome-bg: var(--green-900);
   --color-chrome-text: #e8f3ea; /* 13:1 on chrome */
   --color-chrome-muted: #b6d3bd; /* 9:1 on chrome */
-  --color-accent: var(--fox-500);
   --focus-inner: #fff;
   --focus-outer: var(--green-900);
   --shadow-card: 0 1px 2px rgb(16 36 26 / 6%), 0 12px 32px -16px rgb(16 36 26 / 22%);
@@ -59,6 +57,7 @@
   --radius-pill: 9999px;
   --measure: 46rem;
   --measure-wide: 68rem;
+  --measure-prose: 42rem; /* ~70 characters of body text */
   --container: 72rem;
 }
 
@@ -235,7 +234,14 @@ main:focus {
 
 /* Readable line length for prose, even inside wide cards. */
 .card > :is(p, ol, ul, dl) {
-  max-width: 70ch;
+  max-width: var(--measure-prose);
+}
+
+/* In wide case-study cards, centre the text column so it doesn't hug the left edge;
+   headings share the column, diagrams stay full width. */
+.stack--wide .card > :not(.diagram) {
+  max-width: var(--measure-prose);
+  margin-inline: auto;
 }
 
 .card--centered > :is(p, ol, ul, dl) {
@@ -402,21 +408,16 @@ main:focus {
   margin-inline: auto;
 }
 
-.diagram figcaption,
-.figure-inline figcaption {
+.diagram figcaption {
   margin-top: var(--space-1);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
   text-align: center;
 }
 
-.figure-inline {
-  margin: 0 0 var(--space-3);
-}
-
-.figure-inline img {
+.centered-image {
   display: block;
-  margin-inline: auto;
+  margin: 0 auto var(--space-3);
   border-radius: var(--radius-sm);
 }
 

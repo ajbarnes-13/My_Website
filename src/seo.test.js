@@ -4,7 +4,7 @@ import { canonicalUrl, formatTitle, getRouteMeta, renderHeadTags } from './seo';
 describe('seo helpers', () => {
   it('formats page titles', () => {
     expect(formatTitle('Resume')).toBe('Resume | Alice Barnes');
-    expect(formatTitle()).toBe('Alice Barnes | Full-Stack Web Engineer');
+    expect(formatTitle()).toBe('Alice Barnes | Software Engineer');
   });
 
   it('builds canonical URLs without trailing slashes', () => {

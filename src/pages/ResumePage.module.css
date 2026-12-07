@@ -41,7 +41,7 @@
   height: 0.75rem;
   margin-right: 0.625rem;
   border-radius: 2px;
-  background-color: var(--color-accent);
+  background-color: var(--color-primary);
 }
 
 .entries,

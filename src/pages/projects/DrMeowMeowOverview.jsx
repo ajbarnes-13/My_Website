@@ -5,16 +5,14 @@ export function DrMeowMeowOverview() {
   return (
     <section className="card" aria-labelledby="overview-title">
       <h2 id="overview-title">Overview</h2>
-      <figure className="figure-inline">
-        <img
-          src={project.image.src}
-          width={project.image.width / 2}
-          height={Math.round(project.image.height / 2)}
-          alt={project.image.alt}
-          decoding="async"
-        />
-        <figcaption>Mascot illustration created with Google Gemini.</figcaption>
-      </figure>
+      <img
+        className="centered-image"
+        src={project.image.src}
+        width={project.image.width / 2}
+        height={Math.round(project.image.height / 2)}
+        alt={project.image.alt}
+        decoding="async"
+      />
       <p>
         <ExternalLink href={project.liveUrl}>{project.name}</ExternalLink> is a full-stack pet
         health and behavior tracking app, built with React on the frontend, a Node.js/Express REST

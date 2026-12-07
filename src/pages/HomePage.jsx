@@ -5,8 +5,8 @@ export function HomePage() {
     <section className="card" aria-labelledby="about-title">
       <h1 id="about-title">About Me</h1>
       <p>
-        Hello, I&apos;m Alice. I am a Software Engineer and Technical Writer. I build full-stack web
-        applications and write the documentation that makes them simple to use.
+        Hello, I&apos;m Alice. I am a Software Engineer. I build full-stack web applications and
+        write the documentation that makes them simple to use.
       </p>
       <p>
         My path to tech started with an interest in human behavior. After earning an Anthropology
@@ -24,8 +24,7 @@ export function HomePage() {
       <p>
         I write code, but the planning stage is my favorite part of the lifecycle. I love mapping
         out system architecture, database relationships, and user interfaces. This systems-first
-        mindset naturally drives my work as a technical writer, where I create comprehensive
-        documentation for the entire software development lifecycle.
+        mindset naturally drives my work across the entire software development lifecycle.
       </p>
       <p>
         Head over to my <Link to="/portfolio">Portfolio</Link> to see my full-stack applications and

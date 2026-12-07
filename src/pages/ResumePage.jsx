@@ -1,4 +1,3 @@
-import { ContactEmail } from '../components/ContactEmail';
 import { ExternalLink } from '../components/ExternalLink';
 import { ResumeActions } from '../components/ResumeActions';
 import { resume } from '../data/resume';
@@ -33,10 +32,6 @@ export function ResumePage() {
         <h1 className={styles.name}>{site.name}</h1>
         <p className={styles.pronouns}>({site.pronouns})</p>
         <ul className={styles.contact} aria-label="Contact">
-          <li>{site.location}</li>
-          <li>
-            <ContactEmail />
-          </li>
           <li>
             <ExternalLink href={site.social.github.url}>{site.social.github.label}</ExternalLink>
           </li>

@@ -16,7 +16,7 @@ export const portfolioMeta = {
 export const resumeMeta = {
   title: 'Resume',
   description:
-    'Resume of Alice Barnes: full-stack web engineer experienced in React, Node.js, Python, FastAPI and SQL, with a background in business operations and data validation.',
+    'Resume of Alice Barnes: software engineer experienced in React, Node.js, Python, FastAPI and SQL, with a background in business operations and data validation.',
 };
 
 export const notFoundMeta = {
