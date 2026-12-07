@@ -2,8 +2,8 @@
 export const drMeowMeow = {
   slug: 'dr-meow-meow',
   name: 'Dr. Meow Meow',
-  liveUrl: 'https://drmeowmeow.up.railway.app/',
-  demoUrl: 'https://drmeowmeow.up.railway.app/demo',
+  liveUrl: 'https://drmeowmeow.pet/',
+  demoUrl: 'https://drmeowmeow.pet/demo',
   summary:
     'A full-stack pet health and behavior tracking app, built with React on the frontend, a Node.js/Express REST API on the backend, and a MySQL database, with Firebase handling authentication.',
   stack: ['React', 'Node.js', 'Express', 'MySQL', 'Firebase Auth'],
