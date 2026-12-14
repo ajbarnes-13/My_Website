@@ -1,10 +1,12 @@
 import { LuFolderGit2 } from 'react-icons/lu';
 import { ProjectCard } from '../components/ProjectCard';
-import { drMeowMeow, projects } from '../data/projects';
+import { TagList } from '../components/TagList';
+import { projects } from '../data/projects';
 import { resume } from '../data/resume';
 import styles from './PortfolioPage.module.css';
 
-const additionalProjects = resume.projects.filter((entry) => entry.name !== drMeowMeow.name);
+const caseStudyNames = new Set(projects.map(({ name }) => name));
+const additionalProjects = resume.projects.filter(({ name }) => !caseStudyNames.has(name));
 
 export function PortfolioPage() {
   return (
@@ -38,11 +40,7 @@ export function PortfolioPage() {
                 <span className={styles.miniDate}>{date}</span>
               </div>
               <h3 className={styles.miniTitle}>{name}</h3>
-              <ul className="tag-list" aria-label={`${name} tech stack`}>
-                {stack.split(', ').map((tech) => (
-                  <li key={tech}>{tech}</li>
-                ))}
-              </ul>
+              <TagList items={stack} aria-label={`${name} tech stack`} />
               <ul className={styles.miniBullets}>
                 {bullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>

@@ -1,23 +1,25 @@
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { LuBriefcase, LuCodeXml, LuFolderGit2, LuGraduationCap, LuUserCheck } from 'react-icons/lu';
+import { Link } from 'react-router';
 import { ExternalLink } from '../components/ExternalLink';
 import { ResumeActions } from '../components/ResumeActions';
+import { TagList } from '../components/TagList';
 import { resume } from '../data/resume';
 import { site } from '../data/site';
 import styles from './ResumePage.module.css';
 
 const sectionLinks = [
-  { href: '#summary', label: 'Summary' },
-  { href: '#education', label: 'Education' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#experience', label: 'Experience' },
+  { to: '#summary', label: 'Summary' },
+  { to: '#education', label: 'Education' },
+  { to: '#skills', label: 'Skills' },
+  { to: '#projects', label: 'Projects' },
+  { to: '#experience', label: 'Experience' },
 ];
 
 function ResumeSection({ id, title, icon: Icon, children }) {
   return (
     <section className="card" aria-labelledby={id}>
-      <h2 id={id} className={styles.sectionTitle}>
+      <h2 id={id} className={styles.sectionTitle} tabIndex={-1}>
         {Icon && <Icon size={16} className={styles.sectionIcon} aria-hidden="true" />}
         <span>{title}</span>
       </h2>
@@ -66,11 +68,11 @@ export function ResumePage() {
 
         <nav className={`no-print ${styles.jumpNav}`} aria-label="Resume sections">
           <ul className={styles.jumpList}>
-            {sectionLinks.map(({ href, label }) => (
-              <li key={href}>
-                <a className={styles.jumpLink} href={href}>
+            {sectionLinks.map(({ to, label }) => (
+              <li key={to}>
+                <Link className={styles.jumpLink} to={to}>
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -100,11 +102,7 @@ export function ResumePage() {
           {resume.skills.map(({ label, items }) => (
             <div key={label} className={styles.skillGroup}>
               <h3 className={styles.skillGroupLabel}>{label}</h3>
-              <ul className={styles.skillChips}>
-                {items.split(', ').map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
+              <TagList items={items} className={styles.skillChips} />
             </div>
           ))}
         </div>
@@ -123,11 +121,11 @@ export function ResumePage() {
                 </div>
                 <span className={styles.dateBadge}>{date}</span>
               </div>
-              <ul className={`tag-list ${styles.entryStack}`} aria-label={`${name} tech stack`}>
-                {stack.split(', ').map((tech) => (
-                  <li key={tech}>{tech}</li>
-                ))}
-              </ul>
+              <TagList
+                items={stack}
+                className={styles.entryStack}
+                aria-label={`${name} tech stack`}
+              />
               <Bullets items={bullets} />
             </article>
           ))}

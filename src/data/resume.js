@@ -1,6 +1,9 @@
 import { drMeowMeow } from './projects';
 
-/** Resume content, rendered by ResumePage. Keep in sync with public PDF resume. */
+/**
+ * Resume content, rendered by ResumePage. PortfolioPage also lists the projects that have no case
+ * study. Keep in sync with the public PDF resume.
+ */
 export const resume = {
   summary:
     'Software Engineer with a foundation in full-stack React.js development, RESTful APIs, and relational database design. Experienced in building maintainable web apps and backend microservices using JavaScript, React, Node.js, Python, FastAPI, and SQL. Over five years of experience with business operations in data validation and cross-functional collaboration.',
@@ -21,21 +24,40 @@ export const resume = {
   skills: [
     {
       label: 'Languages, Frameworks & Libraries',
-      items: 'JavaScript (ES6+), SQL, HTML5, CSS3, React, Node.js, Express.js, Python',
+      items: [
+        'JavaScript (ES6+)',
+        'SQL',
+        'HTML5',
+        'CSS3',
+        'React',
+        'Node.js',
+        'Express.js',
+        'Python',
+      ],
     },
-    { label: 'Databases & Cloud', items: 'MySQL, MongoDB, Vercel, Railway, Google Cloud' },
+    {
+      label: 'Databases & Cloud',
+      items: ['MySQL', 'MongoDB', 'Vercel', 'Railway', 'Google Cloud'],
+    },
     {
       label: 'Tools & Methodologies',
-      items:
-        'Agile/Scrum, Software Development Life Cycle, System Design, CI/CD Principles, Technical Documentation, Git, GitHub',
+      items: [
+        'Agile/Scrum',
+        'Software Development Life Cycle',
+        'System Design',
+        'CI/CD Principles',
+        'Technical Documentation',
+        'Git',
+        'GitHub',
+      ],
     },
   ],
 
   projects: [
     {
       kind: 'K-8 Citizen Science Web Platform',
-      name: 'Citizen Science Jr.',
-      stack: 'React.js, JavaScript, CSS',
+      name: 'Citizen Science for Kids',
+      stack: ['React.js', 'JavaScript', 'CSS'],
       date: 'In Development (Expected 2027)',
       bullets: [
         'Lead frontend development for the teacher-facing React.js admin website on a three-person team alongside mobile and backend developers.',
@@ -46,7 +68,7 @@ export const resume = {
     {
       kind: 'Asynchronous Backend Microservice',
       name: 'API-Gateway-BFF Microservice',
-      stack: 'Python, FastAPI',
+      stack: ['Python', 'FastAPI'],
       date: 'September 2026',
       bullets: [
         'Built and deployed an asynchronous Python API gateway and Backend-for-Frontend (BFF) microservice using FastAPI to route and aggregate backend service requests.',
@@ -56,7 +78,7 @@ export const resume = {
       kind: 'Full-Stack Web Application',
       name: drMeowMeow.name,
       url: drMeowMeow.liveUrl,
-      stack: 'JavaScript, React, HTML, CSS, Node.js, Express, MySQL',
+      stack: ['JavaScript', 'React', 'HTML', 'CSS', 'Node.js', 'Express', 'MySQL'],
       date: 'August 2026 – Present',
       bullets: [
         'Architected and deployed a self-guided, interest-based full-stack web application featuring user authentication, state management, and responsive UI components.',

@@ -1,14 +1,8 @@
-import {
-  LuArrowLeft,
-  LuBookOpen,
-  LuDatabase,
-  LuExternalLink,
-  LuListChecks,
-  LuPlay,
-} from 'react-icons/lu';
+import { LuArrowLeft, LuBookOpen, LuDatabase, LuListChecks } from 'react-icons/lu';
 import { Link, Outlet } from 'react-router';
-import { ExternalLink } from '../components/ExternalLink';
 import { PillNav } from '../components/PillNav';
+import { DemoButton, LiveAppButton } from '../components/ProjectButtons';
+import { TagList } from '../components/TagList';
 import styles from './ProjectLayout.module.css';
 
 const tabIcons = {
@@ -42,25 +36,15 @@ export function ProjectLayout({ project }) {
           </div>
           <ul className="action-list">
             <li>
-              <ExternalLink className="button" href={project.liveUrl}>
-                <span>Live app</span>
-                <LuExternalLink size={15} aria-hidden="true" />
-              </ExternalLink>
+              <LiveAppButton project={project} />
             </li>
             <li>
-              <ExternalLink className="button button--secondary" href={project.demoUrl}>
-                <LuPlay size={15} aria-hidden="true" />
-                <span>Try the demo</span>
-              </ExternalLink>
+              <DemoButton project={project} secondary />
             </li>
           </ul>
         </div>
 
-        <ul className={`tag-list ${styles.stackList}`} aria-label="Tech stack">
-          {project.stack.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
-        </ul>
+        <TagList items={project.stack} aria-label="Tech stack" />
 
         <div className={styles.navBar}>
           <PillNav label={`${project.name} case study`} items={navItems} />

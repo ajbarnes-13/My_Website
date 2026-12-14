@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
+import { projects } from './data/projects';
+import { resume } from './data/resume';
 import { render as prerender } from './entry-server';
 import { collectPaths, notFoundPath, routes } from './routes';
 
@@ -48,6 +50,22 @@ describe('route tree', () => {
       const name = new RegExp(`^${label} ?\\(opens in new tab\\)$`);
       expect(screen.getByRole('link', { name })).toBeInTheDocument();
     }
+  });
+});
+
+describe('page content', () => {
+  it('lists every project on the portfolio page exactly once', () => {
+    renderAt('/portfolio');
+    const names = new Set([...projects, ...resume.projects].map(({ name }) => name));
+    for (const name of names) expect(screen.getAllByRole('heading', { name })).toHaveLength(1);
+  });
+
+  it('points every resume jump link at a section heading', () => {
+    renderAt('/resume');
+    const nav = screen.getByRole('navigation', { name: 'Resume sections' });
+    const targets = [...nav.querySelectorAll('a')].map((a) => a.hash.slice(1));
+    const headings = screen.getAllByRole('heading', { level: 2 }).map(({ id }) => id);
+    expect(targets).toEqual(headings);
   });
 });
 

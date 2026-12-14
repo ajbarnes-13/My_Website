@@ -35,6 +35,42 @@ for (const { path, title, h1 } of pages) {
       expect(overflow).toBeLessThanOrEqual(0);
     });
 
+    test('shows the full focus ring on every link and button', async ({ page, browserName }) => {
+      test.skip(browserName === 'webkit', 'WebKit skips links on Tab unless the OS setting is on');
+      // Without this the ring is still fading in when its style is read.
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(path);
+      await waitForHydration(page);
+
+      const total = await page.locator('a, button').count();
+      const missing = [];
+      for (let i = 0; i < total; i += 1) {
+        await page.keyboard.press('Tab');
+        const { name, outline, shadow } = await page.evaluate(() => {
+          const style = getComputedStyle(document.activeElement);
+          return {
+            name: document.activeElement.textContent,
+            outline: `${style.outlineStyle} ${style.outlineWidth}`,
+            shadow: style.boxShadow,
+          };
+        });
+        if (outline !== 'solid 3px' || !shadow.endsWith('0px 0px 0px 6px')) missing.push(name);
+      }
+      expect(missing).toEqual([]);
+    });
+
+    test('has standalone links and buttons at least 44px tall', async ({ page }) => {
+      await page.goto(path);
+      await waitForHydration(page);
+      const tooSmall = await page.locator('a, button').evaluateAll((elements) =>
+        elements
+          .filter((el) => getComputedStyle(el).display !== 'inline') // links in text are exempt
+          .filter((el) => el.getBoundingClientRect().height < 44)
+          .map((el) => el.textContent),
+      );
+      expect(tooSmall).toEqual([]);
+    });
+
     test('loads every image', async ({ page }) => {
       await page.goto(path);
       await waitForHydration(page);

@@ -71,19 +71,6 @@ test.describe('keyboard and assistive tech', () => {
     await expect(page.getByRole('main')).toBeFocused();
   });
 
-  test('focused links show a visible focus indicator', async ({ page, browserName }) => {
-    test.skip(browserName === 'webkit', 'WebKit skips links on Tab unless the OS setting is on');
-    await page.goto('/');
-    await waitForHydration(page);
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Tab');
-    const outline = await page.evaluate(() => {
-      const style = getComputedStyle(document.activeElement);
-      return { width: style.outlineWidth, style: style.outlineStyle };
-    });
-    expect(outline).toEqual({ width: '3px', style: 'solid' });
-  });
-
   test('social icon links have accessible names', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'GitHub (opens in new tab)' })).toBeVisible();
@@ -130,6 +117,28 @@ test.describe('resume', () => {
     expect(response.headers()['content-type']).toBe('application/pdf');
     expect(response.headers()['x-robots-tag']).toBe('noindex, nofollow, noarchive');
     expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  });
+
+  test('jump links move to a section, and Back returns to where you were', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 600 });
+    await page.goto('/resume');
+    await waitForHydration(page);
+    const jumpLink = page
+      .getByRole('navigation', { name: 'Resume sections' })
+      .getByRole('link', { name: 'Experience' });
+    const heading = page.getByRole('heading', { name: 'Professional Experience' });
+
+    await jumpLink.click();
+    await expect(page).toHaveURL('/resume#experience');
+    await expect(heading).toBeInViewport();
+    await expect(heading).toBeFocused();
+
+    await page.goBack();
+    await expect(page).toHaveURL('/resume');
+    await expect(jumpLink).toBeInViewport();
+
+    await page.goForward();
+    await expect(heading).toBeInViewport();
   });
 
   test('print layout hides site chrome', async ({ page }) => {
