@@ -9,16 +9,21 @@ export function SiteFooter() {
   return (
     <footer className={`surface-chrome ${styles.footer}`}>
       <div className={`container ${styles.inner}`}>
-        <p className={styles.copyright}>
-          &copy; {__BUILD_YEAR__} {site.name}
-        </p>
+        <div className={styles.meta}>
+          <p className={styles.copyright}>
+            &copy; {__BUILD_YEAR__} {site.name}
+          </p>
+          <p className={styles.tagline}>
+            {site.role} &middot; Full-Stack Applications &amp; System Architecture
+          </p>
+        </div>
         <ul className={styles.social}>
           {Object.entries(site.social).map(([key, { label, url }]) => {
             const Icon = icons[key];
             return (
               <li key={key}>
                 <ExternalLink href={url} className={styles.socialLink}>
-                  <Icon size={24} aria-hidden="true" focusable="false" />
+                  <Icon size={20} aria-hidden="true" focusable="false" />
                   <span className="visually-hidden">{label}</span>
                 </ExternalLink>
               </li>

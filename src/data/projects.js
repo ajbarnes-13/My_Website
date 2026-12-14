@@ -9,8 +9,8 @@ export const drMeowMeow = {
   stack: ['React', 'Node.js', 'Express', 'MySQL', 'Firebase Auth'],
   image: {
     src: '/images/dr-meow-meow-mascot.webp',
-    width: 200,
-    height: 173,
+    width: 240,
+    height: 299,
     alt: 'Dr. Meow Meow mascot: a kawaii Siamese cat dressed as a doctor',
   },
   caseStudy: [

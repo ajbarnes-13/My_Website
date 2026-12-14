@@ -1,5 +1,6 @@
 import { Diagram } from '../../components/Diagram';
 import { drMeowMeow as project } from '../../data/projects';
+import styles from './CaseStudy.module.css';
 
 const userStories = [
   'As a user, I want only my own pets and records to be visible to me, so that my data stays private.',
@@ -32,6 +33,7 @@ export function DrMeowMeowRequirements() {
           src="/images/dr-meow-meow-sitemap-v1.webp"
           width={1122}
           height={412}
+          label="Sitemap v1 · Initial structure"
           alt={`The original sitemap for ${project.name}, with a separate page for each database table.`}
           caption="Sitemap v1. Diagram made using draw.io."
         />
@@ -39,6 +41,7 @@ export function DrMeowMeowRequirements() {
           src="/images/dr-meow-meow-sitemap-v2.webp"
           width={1522}
           height={372}
+          label="Sitemap v2 · Consolidated workflow"
           alt={`The final sitemap for ${project.name}, with records consolidated into the Pet Profile view and dedicated pages for adding pets, appointments and vets.`}
           caption="Sitemap v2. Diagram made using draw.io."
         />
@@ -52,9 +55,14 @@ export function DrMeowMeowRequirements() {
           following user stories helped define the Minimum Viable Product and ensured that every
           architectural decision directly served a practical user need.
         </p>
-        <ol className="spaced-list">
-          {userStories.map((story) => (
-            <li key={story}>{story}</li>
+        <ol className={styles.storyList}>
+          {userStories.map((story, index) => (
+            <li key={story} className={styles.storyItem}>
+              <span className={styles.storyIndex} aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <p className={styles.storyText}>{story}</p>
+            </li>
           ))}
         </ol>
       </section>
