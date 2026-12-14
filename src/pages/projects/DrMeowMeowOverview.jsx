@@ -1,5 +1,6 @@
-import { LuExternalLink, LuPlay, LuUserPlus } from 'react-icons/lu';
+import { LuPlay, LuUserPlus } from 'react-icons/lu';
 import { ExternalLink } from '../../components/ExternalLink';
+import { DemoButton, LiveAppButton } from '../../components/ProjectButtons';
 import { drMeowMeow as project } from '../../data/projects';
 import styles from './CaseStudy.module.css';
 
@@ -34,10 +35,10 @@ export function DrMeowMeowOverview() {
       <h3>How to use</h3>
       <div className={`wide-block ${styles.modeGrid}`}>
         <div className={`${styles.modeCard} ${styles.modeCardHighlight}`}>
-          <p className={styles.modeTitle}>
+          <h4 className={styles.modeTitle}>
             <LuPlay size={16} aria-hidden="true" />
             <span>Instant Demo Mode</span>
-          </p>
+          </h4>
           <p>
             To look around without making an account, open the{' '}
             <ExternalLink href={project.demoUrl}>{project.name} demo</ExternalLink>. It signs you
@@ -48,29 +49,22 @@ export function DrMeowMeowOverview() {
             password and deleting the account are disabled.
           </p>
           <div>
-            <ExternalLink className="button" href={project.demoUrl}>
-              <LuPlay size={15} aria-hidden="true" />
-              <span>Try the demo</span>
-            </ExternalLink>
+            <DemoButton project={project} />
           </div>
         </div>
 
         <div className={styles.modeCard}>
-          <p className={styles.modeTitle}>
+          <h4 className={styles.modeTitle}>
             <LuUserPlus size={16} aria-hidden="true" />
             <span>Personal Account</span>
-          </p>
+          </h4>
           <p>
-            To try account management features, or to start tracking your own pets with private
-            record isolation, open{' '}
+            To try account management features, or to start tracking your own pets, open{' '}
             <ExternalLink href={project.liveUrl}>{project.name}</ExternalLink> and follow the
             on-screen prompts to make your own account.
           </p>
           <div>
-            <ExternalLink className="button button--secondary" href={project.liveUrl}>
-              <span>Open live app</span>
-              <LuExternalLink size={15} aria-hidden="true" />
-            </ExternalLink>
+            <LiveAppButton project={project} secondary />
           </div>
         </div>
       </div>

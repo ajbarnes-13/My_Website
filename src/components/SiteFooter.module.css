@@ -14,7 +14,7 @@
 
 .meta {
   display: grid;
-  gap: 0.125rem;
+  gap: var(--space-05);
 }
 
 .copyright {
@@ -38,12 +38,11 @@
   list-style: none;
 }
 
-/* 44px target size */
 .social-link {
   display: inline-grid;
   place-items: center;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
   border: 1px solid var(--color-chrome-border);
   border-radius: var(--radius-sm);
   background-color: rgb(255 255 255 / 6%);

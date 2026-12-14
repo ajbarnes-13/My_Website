@@ -5,7 +5,7 @@
 .name-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.625rem;
+  gap: var(--space-05) var(--space-15);
   align-items: baseline;
   justify-content: center;
 }
@@ -23,7 +23,7 @@
 }
 
 .role {
-  margin: 0.25rem 0 var(--space-2);
+  margin: var(--space-05) 0 var(--space-2);
   color: var(--color-text-muted);
   font-weight: 700;
 }
@@ -40,10 +40,10 @@
 
 .contact-pill {
   display: inline-flex;
-  gap: 0.4375rem;
+  gap: var(--space-1);
   align-items: center;
-  min-height: 38px;
-  padding: 0.375rem 0.875rem;
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-15);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-subtle);
@@ -66,7 +66,7 @@
 .jump-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.375rem;
+  gap: var(--space-1);
   justify-content: center;
   margin: 0;
   padding: 0;
@@ -76,23 +76,20 @@
 .jump-link {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 0.25rem 0.75rem;
+  min-height: var(--touch-target);
+  padding: var(--space-05) var(--space-15);
   border-radius: var(--radius-pill);
-  color: var(--color-text-muted);
   font-size: var(--font-size-sm);
   font-weight: 700;
-  text-decoration: none;
 }
 
 .jump-link:hover {
   background-color: var(--color-surface-subtle);
-  color: var(--color-link-hover);
 }
 
 .section-title {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-1);
   align-items: center;
   margin-bottom: var(--space-3);
   padding-bottom: var(--space-1);
@@ -123,7 +120,7 @@
 .education-header {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.375rem 0.75rem;
+  gap: var(--space-1) var(--space-15);
   align-items: baseline;
   justify-content: space-between;
 }
@@ -133,13 +130,13 @@
 }
 
 .degree {
-  margin: 0.25rem 0 0;
+  margin: var(--space-05) 0 0;
   color: var(--color-text-muted);
   font-style: italic;
 }
 
 .date-badge {
-  padding: 0.125rem 0.625rem;
+  padding: var(--space-05) var(--space-15);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-subtle);
@@ -154,36 +151,26 @@
 }
 
 .skill-group {
-  padding: 0.875rem 1rem;
+  padding: var(--space-15) var(--space-2);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background-color: var(--color-surface-subtle);
 }
 
 .skill-group-label {
-  margin: 0 0 0.625rem;
+  margin: 0 0 var(--space-15);
   color: var(--color-heading);
   font-size: var(--font-size-sm);
   font-weight: 700;
 }
 
 .skill-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
   margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .skill-chips li {
-  padding: 0.1875rem 0.625rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
   background-color: var(--color-surface);
   color: var(--color-text);
-  font-size: var(--font-size-sm);
-  font-weight: 700;
 }
 
 .timeline {
@@ -199,14 +186,14 @@
 .entry-header {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: var(--space-1) var(--space-2);
   align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-1);
 }
 
 .entry-kind {
-  margin: 0 0 0.125rem;
+  margin: 0 0 var(--space-05);
   color: var(--color-primary);
   font-size: var(--font-size-xs);
   font-weight: 700;
@@ -220,7 +207,7 @@
 }
 
 .entry-role {
-  margin: 0.125rem 0 0;
+  margin: var(--space-05) 0 0;
   color: var(--color-text-muted);
   font-style: italic;
 }
@@ -235,11 +222,11 @@
 
 .bullets {
   margin: 0;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: var(--space-2);
 }
 
 .bullets li + li {
-  margin-top: 0.375rem;
+  margin-top: var(--space-1);
 }
 
 @media print {
@@ -258,7 +245,7 @@
 
   .contact li + li::before {
     content: ' • ';
-    margin-inline: 0.375rem;
+    margin-inline: var(--space-1);
     color: var(--color-text-muted);
   }
 
@@ -288,7 +275,7 @@
 
   .skill-group-label {
     display: inline;
-    margin: 0 0.375rem 0 0;
+    margin: 0 var(--space-1) 0 0;
   }
 
   .skill-group-label::after {
@@ -318,7 +305,7 @@
 
   .entry-stack {
     gap: 0;
-    margin-bottom: 0.25rem;
+    margin-bottom: var(--space-05);
   }
 
   .entry-stack li {

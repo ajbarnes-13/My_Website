@@ -10,7 +10,7 @@ export function NotFoundPage() {
     >
       <p className={styles.badge}>
         <LuCompass size={16} aria-hidden="true" />
-        <span>404 &middot; Route not found</span>
+        <span>Error 404</span>
       </p>
       <h1 id="not-found-title" className={styles.title}>
         Page not found

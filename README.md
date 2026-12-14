@@ -68,8 +68,9 @@ tests/e2e/       Playwright specs
 
 ## Updating the resume
 
-The web resume is rendered from `src/data/resume.js`; the downloadable PDF is
-`src/assets/Alice-Barnes-Resume.pdf`. Update both together. The PDF gets a fingerprinted URL at
+The web resume is rendered from `src/data/resume.js`, which also supplies the "Additional
+Engineering Work" list on the Portfolio page (every resume project without a case study). The
+downloadable PDF is `src/assets/Alice-Barnes-Resume.pdf`. Update both together. The PDF gets a fingerprinted URL at
 build time, is only linked after JavaScript runs, and is excluded from search engines
 (`robots.txt` + `X-Robots-Tag`).
 

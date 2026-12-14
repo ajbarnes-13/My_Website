@@ -8,13 +8,15 @@ function setAttr(selector, attr, value) {
 
 /**
  * Keeps <head> metadata in sync on client-side navigation and moves focus to
- * the main landmark so screen-reader and keyboard users land on the new page.
+ * the main landmark, or to the element an in-page link points at, so screen-reader
+ * and keyboard users land on the new content.
  * Scroll position is handled by <ScrollRestoration />.
  */
 export function useRouteChangeEffects(mainRef) {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
   const meta = getRouteMeta(useMatches());
-  const previousPathname = useRef(pathname);
+  const previousLocation = useRef(location);
 
   useEffect(() => {
     const title = formatTitle(meta.title);
@@ -28,8 +30,13 @@ export function useRouteChangeEffects(mainRef) {
   }, [pathname, meta.title, meta.description]);
 
   useEffect(() => {
-    if (previousPathname.current === pathname) return; // initial render
-    previousPathname.current = pathname;
-    mainRef.current?.focus({ preventScroll: true });
-  }, [pathname, mainRef]);
+    const previous = previousLocation.current;
+    if (previous === location) return; // initial render
+    previousLocation.current = location;
+
+    const hashTarget = document.getElementById(location.hash.slice(1));
+    const isNewPage = previous.pathname !== location.pathname;
+    const target = hashTarget ?? (isNewPage ? mainRef.current : null);
+    target?.focus({ preventScroll: true });
+  }, [location, mainRef]);
 }

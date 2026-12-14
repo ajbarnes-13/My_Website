@@ -5,7 +5,7 @@
 .top-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--space-15);
   align-items: center;
   justify-content: space-between;
   margin-bottom: var(--space-2);
@@ -13,9 +13,9 @@
 
 .back-link {
   display: inline-flex;
-  gap: 0.375rem;
+  gap: var(--space-1);
   align-items: center;
-  min-height: 36px;
+  min-height: var(--touch-target);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
   font-weight: 700;
@@ -28,7 +28,7 @@
 }
 
 .eyebrow {
-  padding: 0.1875rem 0.625rem;
+  padding: var(--space-05) var(--space-15);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-subtle);
@@ -49,17 +49,13 @@
 }
 
 .title {
-  margin-bottom: 0.375rem;
+  margin-bottom: var(--space-1);
 }
 
 .summary {
   max-width: var(--measure-prose);
   margin-bottom: 0;
   font-size: var(--font-size-md);
-}
-
-.stack-list {
-  margin-bottom: var(--space-3);
 }
 
 .nav-bar {

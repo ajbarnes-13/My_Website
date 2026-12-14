@@ -7,8 +7,9 @@ import {
   LuWorkflow,
 } from 'react-icons/lu';
 import { Link } from 'react-router';
-import { ExternalLink } from '../components/ExternalLink';
-import { drMeowMeow, projectPath } from '../data/projects';
+import { ProjectCard } from '../components/ProjectCard';
+import { TagList } from '../components/TagList';
+import { drMeowMeow } from '../data/projects';
 import { site } from '../data/site';
 import styles from './HomePage.module.css';
 
@@ -30,7 +31,7 @@ const pillars = [
   {
     id: 'architecture',
     icon: LuLayers,
-    badge: 'End-to-End SDLC',
+    badge: 'Software Development Lifecycle',
     title: 'Systems-First Planning',
     body: 'I write code, but the planning stage is my favorite part of the lifecycle. I love mapping out system architecture, database relationships, and user interfaces. This systems-first mindset naturally drives my work across the entire software development lifecycle.',
   },
@@ -58,11 +59,11 @@ export function HomePage() {
           <span className={styles.stackLabel} id="core-stack-label">
             Core technologies
           </span>
-          <ul className={`tag-list ${styles.heroTags}`} aria-labelledby="core-stack-label">
-            {site.skills.map((skill) => (
-              <li key={skill}>{skill}</li>
-            ))}
-          </ul>
+          <TagList
+            items={site.skills}
+            className={styles.heroTags}
+            aria-labelledby="core-stack-label"
+          />
         </div>
 
         <ul className="action-list">
@@ -101,42 +102,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className={`card ${styles.spotlight}`} aria-labelledby="featured-project-title">
-        <div className={styles.spotlightMedia}>
-          <span className={styles.spotlightBadge}>Featured Case Study</span>
-          <img
-            src={drMeowMeow.image.src}
-            width={drMeowMeow.image.width / 2}
-            height={Math.round(drMeowMeow.image.height / 2)}
-            alt=""
-            decoding="async"
-          />
-        </div>
-        <div className={styles.spotlightContent}>
-          <h2 id="featured-project-title" className={styles.spotlightTitle}>
-            {drMeowMeow.name}
-          </h2>
-          <p>{drMeowMeow.summary}</p>
-          <ul className="tag-list" aria-label="Tech stack">
-            {drMeowMeow.stack.map((tech) => (
-              <li key={tech}>{tech}</li>
-            ))}
-          </ul>
-          <ul className="action-list">
-            <li>
-              <Link className="button" to={projectPath(drMeowMeow)}>
-                <span>Read the case study</span>
-                <LuArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </li>
-            <li>
-              <ExternalLink className="button button--secondary" href={drMeowMeow.liveUrl}>
-                Live app
-              </ExternalLink>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <ProjectCard project={drMeowMeow} showSections={false} />
     </div>
   );
 }
