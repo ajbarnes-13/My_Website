@@ -1,3 +1,4 @@
+import { LuDownload, LuPrinter } from 'react-icons/lu';
 // Imported as a URL so Vite fingerprints the file name (/assets/Alice-Barnes-Resume-<hash>.pdf):
 // the PDF has no guessable address and is never linked from the pre-rendered HTML.
 import resumePdfUrl from '../assets/Alice-Barnes-Resume.pdf?url';
@@ -23,12 +24,14 @@ export function ResumeActions() {
           type="application/pdf"
           rel="nofollow"
         >
-          Download PDF resume
+          <LuDownload size={16} aria-hidden="true" />
+          <span>Download PDF resume</span>
         </a>
       </li>
       <li>
         <button type="button" className="button button--secondary" onClick={() => window.print()}>
-          Print this page
+          <LuPrinter size={16} aria-hidden="true" />
+          <span>Print this page</span>
         </button>
       </li>
     </ul>

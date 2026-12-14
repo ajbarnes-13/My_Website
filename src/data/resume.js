@@ -36,7 +36,7 @@ export const resume = {
       kind: 'K-8 Citizen Science Web Platform',
       name: 'Citizen Science Jr.',
       stack: 'React.js, JavaScript, CSS',
-      date: 'In Development (Expected December 2026)',
+      date: 'In Development (Expected 2027)',
       bullets: [
         'Lead frontend development for the teacher-facing React.js admin website on a three-person team alongside mobile and backend developers.',
         'Collaborated with the backend developer to define and integrate RESTful API query endpoints, allowing teachers to filter and review student field data by classroom and project.',
