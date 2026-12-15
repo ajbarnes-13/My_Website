@@ -74,6 +74,14 @@ downloadable PDF is `src/assets/Alice-Barnes-Resume.pdf`. Update both together. 
 build time, is only linked after JavaScript runs, and is excluded from search engines
 (`robots.txt` + `X-Robots-Tag`).
 
+## Analytics
+
+Page views are counted with Vercel Web Analytics (`@vercel/analytics`), which sets no cookies.
+`SiteAnalytics` loads it only when the page is served from the live address in
+`src/data/site.js`, so local runs, CI and preview deployments are never counted. If the site moves
+to a new domain, update `site.url` there. See the numbers under the project's **Analytics** tab on
+Vercel.
+
 ## Contact details
 
 My email address lives in `src/data/site.js` and is only shown through `EmailItem`, which renders in

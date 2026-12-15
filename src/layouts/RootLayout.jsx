@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Outlet, ScrollRestoration } from 'react-router';
 import { SiteFooter } from '../components/SiteFooter';
+import { SiteAnalytics } from '../components/SiteAnalytics';
 import { SiteHeader } from '../components/SiteHeader';
 import { useHydrated } from '../hooks/useHydrated';
 import { useRouteChangeEffects } from '../hooks/useRouteChangeEffects';
@@ -24,6 +25,7 @@ export function RootLayout() {
         <SiteFooter />
       </div>
       <ScrollRestoration />
+      <SiteAnalytics />
     </>
   );
 }
