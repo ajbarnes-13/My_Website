@@ -1,7 +1,8 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { RouterProvider, createMemoryRouter } from 'react-router';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { SiteAnalytics } from './components/SiteAnalytics';
 import { drMeowMeow, projects, sectionPath } from './data/projects';
 import { resume } from './data/resume';
 import { site } from './data/site';
@@ -115,6 +116,34 @@ describe('ways forward', () => {
     expect(screen.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
     vi.restoreAllMocks();
+  });
+});
+
+describe('analytics', () => {
+  const pageViews = () =>
+    (window.vaq ?? []).filter(([type]) => type === 'pageview').map(([, view]) => view.path);
+
+  afterEach(() => {
+    delete window.va;
+    delete window.vaq;
+    document.head.querySelectorAll('script').forEach((script) => script.remove());
+  });
+
+  it('does not load anywhere but the live site', () => {
+    renderAt('/');
+    expect(document.head.querySelector('script')).toBeNull();
+    expect(pageViews()).toEqual([]);
+  });
+
+  it('counts each page view, including moves within the site', async () => {
+    const router = createMemoryRouter(
+      [{ path: '*', element: <SiteAnalytics liveHost={window.location.hostname} /> }],
+      { initialEntries: ['/'] },
+    );
+    render(<RouterProvider router={router} />);
+    await act(() => router.navigate('/resume'));
+    await act(() => router.navigate('/resume#skills'));
+    expect(pageViews()).toEqual(['/', '/resume']);
   });
 });
 
