@@ -1,6 +1,7 @@
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { LuBriefcase, LuCodeXml, LuFolderGit2, LuGraduationCap, LuUserCheck } from 'react-icons/lu';
 import { Link } from 'react-router';
+import { EmailItem } from '../components/EmailItem';
 import { ExternalLink } from '../components/ExternalLink';
 import { ResumeActions } from '../components/ResumeActions';
 import { TagList } from '../components/TagList';
@@ -48,17 +49,21 @@ export function ResumePage() {
         </div>
         <p className={styles.role}>{site.role}</p>
 
-        <ul className={styles.contact} aria-label="Contact">
-          <li>
-            <ExternalLink className={styles.contactPill} href={site.social.github.url}>
-              <FaGithub size={16} aria-hidden="true" />
-              <span>{site.social.github.label}</span>
-            </ExternalLink>
-          </li>
+        <p className={`no-print ${styles.contactLabel}`} id="contact-label">
+          Contact
+        </p>
+        <ul className={styles.contact} aria-labelledby="contact-label">
+          <EmailItem className={styles.contactPill} />
           <li>
             <ExternalLink className={styles.contactPill} href={site.social.linkedin.url}>
               <FaLinkedin size={16} aria-hidden="true" />
               <span>{site.social.linkedin.label}</span>
+            </ExternalLink>
+          </li>
+          <li>
+            <ExternalLink className={styles.contactPill} href={site.social.github.url}>
+              <FaGithub size={16} aria-hidden="true" />
+              <span>{site.social.github.label}</span>
             </ExternalLink>
           </li>
           <li className="print-only">{site.url.replace('https://', '')}</li>

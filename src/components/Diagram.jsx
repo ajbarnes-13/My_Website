@@ -1,5 +1,4 @@
 import { LuMaximize2 } from 'react-icons/lu';
-import { ExternalLink } from './ExternalLink';
 
 /**
  * A captioned diagram. The full-size image opens in a new tab for zooming.
@@ -8,18 +7,18 @@ import { ExternalLink } from './ExternalLink';
 export function Diagram({ src, width, height, alt, caption, label = 'Architecture diagram' }) {
   return (
     <figure className="diagram">
-      <ExternalLink href={src}>
+      <a href={src} target="_blank" rel="noopener noreferrer">
         <span className="diagram-bar">
           <span>{label}</span>
           <span className="diagram-action">
             <LuMaximize2 size={14} aria-hidden="true" />
-            <span>Open full size</span>
+            <span>Open full size in new tab</span>
           </span>
         </span>
         <span className="diagram-canvas">
           <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
         </span>
-      </ExternalLink>
+      </a>
       <figcaption>{caption}</figcaption>
     </figure>
   );

@@ -22,12 +22,17 @@ export function DrMeowMeowRequirements() {
           My original design had standalone pages for every table in the database. Food,
           Medications, Vaccines, Vets, Health Conditions, and Behaviors all had their own pages. To
           improve user experience, I consolidated these pages into a more centralized structure in
-          the Pet Profile view. Dedicated operational views were also added, such as Edit Pet
-          Profile, Add New Pet, Add New Appointment, and Add New Vet. These pages all handle bulk
-          data entry while the Pet Profile supports quick inline edits to individual records. The
-          User Profile page was scrapped in favor of a simpler Account page. {project.name} has no
-          social media features so I didn&apos;t see a need for individual user profiles. Instead,
-          the Account page handles account management, such as updating login credentials.
+          the Pet Profile view.
+        </p>
+        <p>
+          Dedicated operational views were also added, such as Edit Pet Profile, Add New Pet, Add
+          New Appointment, and Add New Vet. These pages all handle bulk data entry while the Pet
+          Profile supports quick inline edits to individual records.
+        </p>
+        <p>
+          The User Profile page was scrapped in favor of a simpler Account page. {project.name} has
+          no social media features so I didn&apos;t see a need for individual user profiles.
+          Instead, the Account page handles account management, such as updating login credentials.
         </p>
         <Diagram
           src="/images/dr-meow-meow-sitemap-v1.webp"

@@ -1,6 +1,6 @@
 import { LuArrowRight } from 'react-icons/lu';
 import { Link } from 'react-router';
-import { projectPath } from '../data/projects';
+import { projectPath, sectionPath } from '../data/projects';
 import { DemoButton, LiveAppButton } from './ProjectButtons';
 import styles from './ProjectCard.module.css';
 import { TagList } from './TagList';
@@ -12,7 +12,6 @@ import { TagList } from './TagList';
  */
 export function ProjectCard({ project, showSections = true }) {
   const headingId = `${project.slug}-title`;
-  const basePath = projectPath(project);
 
   return (
     <article className={`card ${styles.project}`} aria-labelledby={headingId}>
@@ -40,11 +39,12 @@ export function ProjectCard({ project, showSections = true }) {
           <div className={styles.chapters}>
             <span className={styles.chaptersLabel}>Documentation sections</span>
             <ul className={styles.chapterLinks} aria-label={`${project.name} case study sections`}>
-              {project.caseStudy.map(({ to, label }) => (
-                <li key={to || 'overview'}>
-                  <Link className={styles.chapterLink} to={to ? `${basePath}/${to}` : basePath}>
-                    {label}
-                  </Link>
+              {project.caseStudy.map((section) => (
+                <li key={section.label}>
+                  <Link className={styles.chapterLink} to={sectionPath(project, section)}>
+                    {section.label}
+                  </Link>{' '}
+                  <span className={styles.chapterHint}>{section.hint}</span>
                 </li>
               ))}
             </ul>
@@ -53,18 +53,19 @@ export function ProjectCard({ project, showSections = true }) {
 
         <ul className="action-list">
           <li>
-            <Link className="button" to={basePath}>
+            <Link className="button" to={projectPath(project)}>
               <span>Read the case study</span>
               <LuArrowRight size={16} aria-hidden="true" />
             </Link>
           </li>
           <li>
-            <LiveAppButton project={project} secondary />
-          </li>
-          <li>
             <DemoButton project={project} secondary />
           </li>
+          <li>
+            <LiveAppButton project={project} secondary />
+          </li>
         </ul>
+        <p className="action-note">{project.accessNote}</p>
       </div>
     </article>
   );

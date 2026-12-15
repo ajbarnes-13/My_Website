@@ -14,9 +14,11 @@ export const site = {
   },
   skills: ['JavaScript', 'SQL', 'HTML', 'CSS', 'Python'],
   pronouns: 'he/him',
+  /** Show this only through <EmailItem>, which keeps it out of the static HTML. */
+  email: 'alice.m.j.barnes@gmail.com',
   social: {
-    github: { label: 'GitHub', url: 'https://github.com/ajbarnes-13' },
     linkedin: { label: 'LinkedIn', url: 'https://www.linkedin.com/in/alice-barnes-9a02b7167' },
+    github: { label: 'GitHub', url: 'https://github.com/ajbarnes-13' },
   },
 };
 

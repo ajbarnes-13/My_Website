@@ -74,6 +74,12 @@ downloadable PDF is `src/assets/Alice-Barnes-Resume.pdf`. Update both together. 
 build time, is only linked after JavaScript runs, and is excluded from search engines
 (`robots.txt` + `X-Robots-Tag`).
 
+## Contact details
+
+My email address lives in `src/data/site.js` and is only shown through `EmailItem`, which renders in
+the browser and never in the pre-rendered HTML. That keeps it away from crawlers that don't run
+JavaScript; tests enforce it on every page.
+
 ## Deployment
 
 Vercel builds with `npm run build` and serves `dist/`. In the Vercel project settings, the **Root

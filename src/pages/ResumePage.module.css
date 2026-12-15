@@ -28,6 +28,13 @@
   font-weight: 700;
 }
 
+.contact-label {
+  margin: 0 0 var(--space-1);
+  color: var(--color-heading);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
 .contact {
   display: flex;
   flex-wrap: wrap;

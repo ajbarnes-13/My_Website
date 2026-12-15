@@ -1,4 +1,4 @@
-import { LuExternalLink, LuPlay } from 'react-icons/lu';
+import { LuPlay } from 'react-icons/lu';
 import { ExternalLink } from './ExternalLink';
 
 const buttonClass = (secondary) => (secondary ? 'button button--secondary' : 'button');
@@ -8,7 +8,6 @@ export function LiveAppButton({ project, secondary = false }) {
   return (
     <ExternalLink className={buttonClass(secondary)} href={project.liveUrl}>
       <span>Live app</span>
-      <LuExternalLink size={15} aria-hidden="true" />
     </ExternalLink>
   );
 }
