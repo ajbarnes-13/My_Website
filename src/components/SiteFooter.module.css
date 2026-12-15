@@ -30,8 +30,20 @@
   font-size: var(--font-size-xs);
 }
 
+.contact {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.contact-label {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
 .social {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-1);
   margin: 0;
   padding: 0;
@@ -39,13 +51,17 @@
 }
 
 .social-link {
-  display: inline-grid;
-  place-items: center;
-  min-width: var(--touch-target);
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
   min-height: var(--touch-target);
+  padding-inline: var(--space-15);
   border: 1px solid var(--color-chrome-border);
   border-radius: var(--radius-sm);
   background-color: rgb(255 255 255 / 6%);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .social-link:hover {

@@ -1,9 +1,12 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { RouterProvider, createMemoryRouter } from 'react-router';
-import { describe, expect, it } from 'vitest';
-import { projects } from './data/projects';
+import { describe, expect, it, vi } from 'vitest';
+import { drMeowMeow, projects, sectionPath } from './data/projects';
 import { resume } from './data/resume';
+import { site } from './data/site';
+import { RootLayout } from './layouts/RootLayout';
+import { ErrorPage } from './pages/ErrorPage';
 import { render as prerender } from './entry-server';
 import { collectPaths, notFoundPath, routes } from './routes';
 
@@ -43,13 +46,18 @@ describe('route tree', () => {
     expect(nav.querySelector('[aria-current="page"]')).toHaveTextContent('Resume');
   });
 
-  it('gives icon-only social links an accessible name', () => {
+  it('labels the footer contact links, including email once running in the browser', () => {
     renderAt('/');
+    const contact = within(screen.getByRole('contentinfo')).getByRole('list', { name: 'Contact' });
     // jsdom drops the space before "(opens…"; real browsers keep it (checked in e2e).
     for (const label of ['GitHub', 'LinkedIn']) {
       const name = new RegExp(`^${label} ?\\(opens in new tab\\)$`);
-      expect(screen.getByRole('link', { name })).toBeInTheDocument();
+      expect(within(contact).getByRole('link', { name })).toBeInTheDocument();
     }
+    expect(within(contact).getByRole('link', { name: 'Email' })).toHaveAttribute(
+      'href',
+      `mailto:${site.email}`,
+    );
   });
 });
 
@@ -69,6 +77,47 @@ describe('page content', () => {
   });
 });
 
+describe('ways forward', () => {
+  it.each(drMeowMeow.caseStudy.map((section) => [section.label, section]))(
+    'ends the %s section with a link to what comes next',
+    (_, section) => {
+      renderAt(sectionPath(drMeowMeow, section));
+      const pager = screen.getByRole('navigation', { name: 'Continue reading' });
+      const next = within(pager).getByRole('link', { name: /^Next:/ });
+      const index = drMeowMeow.caseStudy.indexOf(section);
+      const following = drMeowMeow.caseStudy[index + 1];
+      expect(next).toHaveAttribute(
+        'href',
+        following ? sectionPath(drMeowMeow, following) : '/portfolio',
+      );
+    },
+  );
+
+  it('offers a retry and a way home when a page fails', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const Broken = () => {
+      throw new Error('boom');
+    };
+    const router = createMemoryRouter(
+      [
+        {
+          path: '/',
+          element: <RootLayout />,
+          children: [
+            { errorElement: <ErrorPage />, children: [{ index: true, element: <Broken /> }] },
+          ],
+        },
+      ],
+      { initialEntries: ['/'] },
+    );
+    render(<RouterProvider router={router} />);
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
+    vi.restoreAllMocks();
+  });
+});
+
 describe('pre-rendering', () => {
   it.each(pagePaths)('%s gets its own title and canonical URL', async (path) => {
     const { head } = await prerender(path);
@@ -84,10 +133,13 @@ describe('pre-rendering', () => {
     expect(html).toContain('Page not found');
   });
 
-  it('never puts an email address in static HTML', async () => {
-    const { html } = await prerender('/resume');
-    expect(html).not.toMatch(/@gmail\.com|mailto:/);
-  });
+  it.each([...pagePaths, notFoundPath])(
+    '%s never puts an email address in static HTML',
+    async (path) => {
+      const { html, head } = await prerender(path);
+      expect(html + head).not.toMatch(/@gmail\.com|mailto:/);
+    },
+  );
 
   it('renders the home page JSON-LD', async () => {
     const { head } = await prerender('/');

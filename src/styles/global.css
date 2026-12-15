@@ -274,6 +274,11 @@ main:focus {
   max-width: var(--measure-prose);
 }
 
+/* Grids and other blocks marked wide-block use the card's full width, even when they are lists. */
+.card > .wide-block {
+  max-width: none;
+}
+
 /* In wide case-study cards, centre the text column so it doesn't hug the left edge;
    headings share the column, diagrams and wide grids stay full width. */
 .stack--wide .card:not(.card--full) > :not(.diagram, .wide-block) {
@@ -454,6 +459,24 @@ main:focus {
   color: var(--color-link-hover);
 }
 
+/* What a group of buttons takes to use: cost, sign-up, time */
+.action-note {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* New-tab cue inside ExternalLink; flex parents space it with their own gap. */
+.external-icon {
+  flex-shrink: 0;
+  margin-inline-start: 0.25em;
+  vertical-align: -0.1em;
+}
+
+.button .external-icon {
+  margin-inline-start: 0;
+}
+
 /* Tag list (tech stacks) */
 .tag-list {
   display: flex;
@@ -618,6 +641,10 @@ main:focus {
 
   a {
     text-decoration: none;
+  }
+
+  .external-icon {
+    display: none;
   }
 
   .card a[href^='http']::after {

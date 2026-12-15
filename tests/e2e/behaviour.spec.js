@@ -45,13 +45,40 @@ test.describe('routing', () => {
     await page.goto('/portfolio/dr-meow-meow');
     await waitForHydration(page);
     const tabs = page.getByRole('navigation', { name: 'Dr. Meow Meow case study' });
-    await tabs.getByRole('link', { name: 'DB Architecture' }).click();
+    await tabs.getByRole('link', { name: 'Database Architecture' }).click();
     await expect(page).toHaveURL('/portfolio/dr-meow-meow/database');
-    await expect(tabs.getByRole('link', { name: 'DB Architecture' })).toHaveAttribute(
+    await expect(tabs.getByRole('link', { name: 'Database Architecture' })).toHaveAttribute(
       'aria-current',
       'page',
     );
     await expect(page.getByRole('heading', { level: 2 })).toHaveText('Database Architecture');
+  });
+
+  test('on a phone, a case-study section starts on the first screen', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const path of ['requirements', 'database']) {
+      await page.goto(`/portfolio/dr-meow-meow/${path}`);
+      const top = await page
+        .getByRole('heading', { level: 2 })
+        .evaluate((h) => h.getBoundingClientRect().top);
+      expect(844 - top, 'px of the section visible on the first screen').toBeGreaterThan(200);
+    }
+  });
+
+  test('"Next" links walk through the case study and back to the portfolio', async ({ page }) => {
+    await page.goto('/portfolio/dr-meow-meow');
+    await waitForHydration(page);
+    const next = page
+      .getByRole('navigation', { name: 'Continue reading' })
+      .getByRole('link', { name: /^Next:/ });
+    for (const url of [
+      '/portfolio/dr-meow-meow/requirements',
+      '/portfolio/dr-meow-meow/database',
+      '/portfolio',
+    ]) {
+      await next.click();
+      await expect(page).toHaveURL(url);
+    }
   });
 });
 
@@ -71,10 +98,13 @@ test.describe('keyboard and assistive tech', () => {
     await expect(page.getByRole('main')).toBeFocused();
   });
 
-  test('social icon links have accessible names', async ({ page }) => {
+  test('footer contact links have accessible names', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('link', { name: 'GitHub (opens in new tab)' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'LinkedIn (opens in new tab)' })).toBeVisible();
+    await waitForHydration(page);
+    const footer = page.getByRole('contentinfo');
+    await expect(footer.getByRole('link', { name: 'GitHub (opens in new tab)' })).toBeVisible();
+    await expect(footer.getByRole('link', { name: 'LinkedIn (opens in new tab)' })).toBeVisible();
+    await expect(footer.getByRole('link', { name: 'Email' })).toBeVisible();
   });
 
   test('404 page is accessible', async ({ page }) => {
@@ -88,13 +118,14 @@ test.describe('keyboard and assistive tech', () => {
 });
 
 test.describe('resume', () => {
-  test('exposes no email address and shows the print action', async ({ page, request }) => {
+  test('shows the email address only after JavaScript runs', async ({ page, request }) => {
     const html = await (await request.get('/resume')).text();
     expect(html).not.toMatch(/@gmail.com|mailto:/);
 
     await page.goto('/resume');
     await waitForHydration(page);
-    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+    const contact = page.getByRole('list', { name: 'Contact' }).first();
+    await expect(contact.locator('a[href^="mailto:"]')).toHaveText(/@gmail\.com/);
     await expect(page.getByRole('button', { name: 'Print this page' })).toBeVisible();
   });
 

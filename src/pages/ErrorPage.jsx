@@ -1,4 +1,4 @@
-import { LuArrowLeft, LuTriangleAlert } from 'react-icons/lu';
+import { LuArrowLeft, LuRotateCw, LuTriangleAlert } from 'react-icons/lu';
 import { Link, isRouteErrorResponse, useRouteError } from 'react-router';
 import { NotFoundPage } from './NotFoundPage';
 import styles from './StatusPage.module.css';
@@ -25,11 +25,18 @@ export function ErrorPage() {
         Something went wrong
       </h1>
       <p className={styles.message}>
-        An unexpected error occurred while loading this page. Please try again.
+        This page didn&apos;t load. The problem is with the site, not anything you did. Trying again
+        often fixes it.
       </p>
       <ul className="action-list">
         <li>
-          <Link className="button" to="/">
+          <button type="button" className="button" onClick={() => window.location.reload()}>
+            <LuRotateCw size={16} aria-hidden="true" />
+            <span>Try again</span>
+          </button>
+        </li>
+        <li>
+          <Link className="button button--secondary" to="/">
             <LuArrowLeft size={16} aria-hidden="true" />
             <span>Go to the home page</span>
           </Link>

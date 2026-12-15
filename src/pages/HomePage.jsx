@@ -1,3 +1,4 @@
+import { FaLinkedin } from 'react-icons/fa';
 import {
   LuArrowRight,
   LuDatabase,
@@ -7,6 +8,8 @@ import {
   LuWorkflow,
 } from 'react-icons/lu';
 import { Link } from 'react-router';
+import { EmailItem } from '../components/EmailItem';
+import { ExternalLink } from '../components/ExternalLink';
 import { ProjectCard } from '../components/ProjectCard';
 import { TagList } from '../components/TagList';
 import { drMeowMeow } from '../data/projects';
@@ -103,6 +106,20 @@ export function HomePage() {
       </section>
 
       <ProjectCard project={drMeowMeow} showSections={false} />
+
+      <section className="card" aria-labelledby="contact-title">
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Questions about my work, or a role to discuss? Email me or message me on LinkedIn.</p>
+        <ul className="action-list">
+          <EmailItem className="button" />
+          <li>
+            <ExternalLink className="button button--secondary" href={site.social.linkedin.url}>
+              <FaLinkedin size={16} aria-hidden="true" />
+              <span>{site.social.linkedin.label}</span>
+            </ExternalLink>
+          </li>
+        </ul>
+      </section>
     </div>
   );
 }
