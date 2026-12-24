@@ -1,15 +1,24 @@
-import { drMeowMeow } from './data/projects';
+import { drMeowMeow, pentails } from './data/projects';
 import { ProjectLayout } from './layouts/ProjectLayout';
 import { RootLayout } from './layouts/RootLayout';
 import { ErrorPage } from './pages/ErrorPage';
 import { HomePage } from './pages/HomePage';
-import { drMeowMeowMeta, homeMeta, notFoundMeta, portfolioMeta, resumeMeta } from './pages/meta';
+import {
+  drMeowMeowMeta,
+  homeMeta,
+  notFoundMeta,
+  pentailsMeta,
+  portfolioMeta,
+  resumeMeta,
+} from './pages/meta';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { ResumePage } from './pages/ResumePage';
 import { DrMeowMeowDatabase } from './pages/projects/DrMeowMeowDatabase';
 import { DrMeowMeowOverview } from './pages/projects/DrMeowMeowOverview';
 import { DrMeowMeowRequirements } from './pages/projects/DrMeowMeowRequirements';
+import { PentailsDatabase } from './pages/projects/PentailsDatabase';
+import { PentailsOverview } from './pages/projects/PentailsOverview';
 
 /** @type {import('react-router').RouteObject[]} */
 export const routes = [
@@ -40,6 +49,22 @@ export const routes = [
                 path: 'database',
                 element: <DrMeowMeowDatabase />,
                 handle: { meta: drMeowMeowMeta.database },
+              },
+            ],
+          },
+          {
+            path: `portfolio/${pentails.slug}`,
+            element: <ProjectLayout project={pentails} />,
+            children: [
+              {
+                index: true,
+                element: <PentailsOverview />,
+                handle: { meta: pentailsMeta.overview },
+              },
+              {
+                path: 'database',
+                element: <PentailsDatabase />,
+                handle: { meta: pentailsMeta.database },
               },
             ],
           },

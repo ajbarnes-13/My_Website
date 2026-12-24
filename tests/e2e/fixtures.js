@@ -18,6 +18,16 @@ export const pages = [
     title: 'Dr. Meow Meow: Database Architecture | Alice Barnes',
     h1: 'Dr. Meow Meow',
   },
+  {
+    path: '/portfolio/pentails',
+    title: 'Pentails Case Study | Alice Barnes',
+    h1: 'Pentails',
+  },
+  {
+    path: '/portfolio/pentails/database',
+    title: 'Pentails: Database Architecture | Alice Barnes',
+    h1: 'Pentails',
+  },
   { path: '/resume', title: 'Resume | Alice Barnes', h1: 'Alice Barnes' },
 ];
 

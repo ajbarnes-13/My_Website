@@ -56,8 +56,12 @@ test.describe('routing', () => {
 
   test('on a phone, a case-study section starts on the first screen', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const path of ['requirements', 'database']) {
-      await page.goto(`/portfolio/dr-meow-meow/${path}`);
+    for (const path of [
+      'dr-meow-meow/requirements',
+      'dr-meow-meow/database',
+      'pentails/database',
+    ]) {
+      await page.goto(`/portfolio/${path}`);
       const top = await page
         .getByRole('heading', { level: 2 })
         .evaluate((h) => h.getBoundingClientRect().top);

@@ -58,9 +58,11 @@ export function ProjectCard({ project, showSections = true }) {
               <LuArrowRight size={16} aria-hidden="true" />
             </Link>
           </li>
-          <li>
-            <DemoButton project={project} secondary />
-          </li>
+          {project.demoUrl && (
+            <li>
+              <DemoButton project={project} secondary />
+            </li>
+          )}
           <li>
             <LiveAppButton project={project} secondary />
           </li>
