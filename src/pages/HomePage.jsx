@@ -12,7 +12,7 @@ import { EmailItem } from '../components/EmailItem';
 import { ExternalLink } from '../components/ExternalLink';
 import { ProjectCard } from '../components/ProjectCard';
 import { TagList } from '../components/TagList';
-import { drMeowMeow } from '../data/projects';
+import { featuredProject } from '../data/projects';
 import { site } from '../data/site';
 import styles from './HomePage.module.css';
 
@@ -105,7 +105,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <ProjectCard project={drMeowMeow} showSections={false} />
+      <ProjectCard project={featuredProject} showSections={false} />
 
       <section className="card" aria-labelledby="contact-title">
         <h2 id="contact-title">Get in touch</h2>

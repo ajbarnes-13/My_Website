@@ -41,6 +41,13 @@ export function DrMeowMeowOverview() {
         notes.
       </p>
 
+      <h3>Mobile app in progress</h3>
+      <p>
+        I&apos;m building an Android app with React Native that uses the same REST API as the
+        website. So far you can log in, manage your pets and their health records, and keep track of
+        appointments and vets. An iPhone version is planned for later.
+      </p>
+
       <h3 className={styles.gridHeading}>How to use</h3>
       <div className={`wide-block ${styles.modeGrid}`}>
         <div className={`${styles.modeCard} ${styles.modeCardHighlight}`}>

@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SiteAnalytics } from './components/SiteAnalytics';
-import { projectPath, projects, sectionPath } from './data/projects';
+import { featuredProject, projectPath, projects, sectionPath } from './data/projects';
 import { resume } from './data/resume';
 import { site } from './data/site';
 import { RootLayout } from './layouts/RootLayout';
@@ -68,7 +68,23 @@ describe('page content', () => {
   it('lists every project on the portfolio page exactly once', () => {
     renderAt('/portfolio');
     const names = new Set([...projects, ...resume.projects].map(({ name }) => name));
-    for (const name of names) expect(screen.getAllByRole('heading', { name })).toHaveLength(1);
+    for (const name of names) {
+      const startsWithName = (text) => text.startsWith(name);
+      expect(screen.getAllByRole('heading', { name: startsWithName })).toHaveLength(1);
+    }
+  });
+
+  it.each(projects)('links the $name card title to its site', (project) => {
+    renderAt('/portfolio');
+    const card = within(screen.getByRole('article', { name: project.name }));
+    const title = within(card.getByRole('heading', { level: 2 })).getByRole('link');
+    expect(title).toHaveAttribute('href', project.liveUrl);
+  });
+
+  it('marks only the project on the home page as featured', () => {
+    renderAt('/portfolio');
+    const badge = screen.getByText('Featured Case Study');
+    expect(badge.closest('article')).toHaveAccessibleName(featuredProject.name);
   });
 
   it('points every resume jump link at a section heading', () => {
