@@ -62,7 +62,7 @@ tests/e2e/       Playwright specs
 ## Adding a project
 
 1. Add an object to `src/data/projects.js`, and its picture to `public/images/`. Leave out `demoUrl`
-   if there's no demo.
+   if there's no demo. The home page shows `featuredProject`, set in the same file.
 2. Add its case-study pages under `src/pages/projects/` and their metadata to `src/pages/meta.js`.
 3. Register the routes in `src/routes.jsx`. Pre-rendering and the sitemap pick them up
    automatically.

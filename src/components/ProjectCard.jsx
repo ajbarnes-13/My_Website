@@ -1,6 +1,7 @@
 import { LuArrowRight } from 'react-icons/lu';
 import { Link } from 'react-router';
-import { projectPath, sectionPath } from '../data/projects';
+import { featuredProject, projectPath, sectionPath } from '../data/projects';
+import { ExternalLink } from './ExternalLink';
 import { DemoButton, LiveAppButton } from './ProjectButtons';
 import styles from './ProjectCard.module.css';
 import { TagList } from './TagList';
@@ -16,7 +17,7 @@ export function ProjectCard({ project, showSections = true }) {
   return (
     <article className={`card ${styles.project}`} aria-labelledby={headingId}>
       <div className={styles.mediaPane}>
-        <span className={styles.badge}>Featured Case Study</span>
+        {project === featuredProject && <span className={styles.badge}>Featured Case Study</span>}
         <img
           className={styles.image}
           src={project.image.src}
@@ -28,8 +29,10 @@ export function ProjectCard({ project, showSections = true }) {
       </div>
 
       <div className={styles.content}>
-        <h2 id={headingId} className={styles.title}>
-          {project.name}
+        <h2 className={styles.title}>
+          <ExternalLink href={project.liveUrl}>
+            <span id={headingId}>{project.name}</span>
+          </ExternalLink>
         </h2>
         <p className={styles.summary}>{project.summary}</p>
 

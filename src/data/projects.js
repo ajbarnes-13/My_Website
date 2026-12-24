@@ -10,8 +10,8 @@ export const drMeowMeow = {
   /** Shown next to the demo and live app buttons: what each one takes to use. */
   accessNote: 'The demo needs no account. The live app is free, but you need to sign up.',
   summary:
-    'A full-stack pet health and behavior tracking app, built with React on the frontend, a Node.js/Express REST API on the backend, and a MySQL database, with Firebase handling authentication.',
-  stack: ['React', 'Node.js', 'Express', 'MySQL', 'Firebase Auth'],
+    'A full-stack pet health and behavior tracking app, built with React on the frontend, a Node.js/Express REST API on the backend, and a MySQL database, with Firebase handling authentication. An Android app is in progress.',
+  stack: ['React', 'Node.js', 'Express', 'MySQL', 'Firebase Auth', 'React Native'],
   image: {
     src: '/images/dr-meow-meow-mascot.webp',
     width: 240,
@@ -59,6 +59,9 @@ export const pentails = {
 };
 
 export const projects = [drMeowMeow, pentails];
+
+/** The project shown on the home page. Its card is the only one marked as featured. */
+export const featuredProject = drMeowMeow;
 
 export const projectPath = (project) => `/portfolio/${project.slug}`;
 
