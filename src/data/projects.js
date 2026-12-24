@@ -1,4 +1,7 @@
-/** Portfolio projects. Add a project by adding an object here. */
+/**
+ * Portfolio projects. Add a project by adding an object here. Leave out `demoUrl` if there's no
+ * demo. `liveLabel` replaces "Live app" on the button when visitors can't use the app yet.
+ */
 export const drMeowMeow = {
   slug: 'dr-meow-meow',
   name: 'Dr. Meow Meow',
@@ -30,7 +33,32 @@ export const drMeowMeow = {
   ],
 };
 
-export const projects = [drMeowMeow];
+export const pentails = {
+  slug: 'pentails',
+  name: 'Pentails',
+  liveUrl: 'https://pentails.com/',
+  liveLabel: 'Visit pentails.com',
+  accessNote: 'Still in development. Accounts are invite-only, but the waitlist is open and free.',
+  summary:
+    'A private journal that turns your entries into your own weekly or monthly newspaper. It has a React website, a Node.js/Express REST API and a MySQL database, with an Android app in progress.',
+  stack: ['React', 'Node.js', 'Express', 'MySQL', 'Firebase Auth', 'React Native'],
+  image: {
+    src: '/images/pentails-mascot.webp',
+    width: 240,
+    height: 321,
+    alt: 'Pentails mascot: a pen-tailed treeshrew hugging a large pen',
+  },
+  caseStudy: [
+    { to: '', label: 'Overview', hint: "Why I'm building it and what works so far", end: true },
+    {
+      to: 'database',
+      label: 'Database Architecture',
+      hint: 'How the database design changed, and why',
+    },
+  ],
+};
+
+export const projects = [drMeowMeow, pentails];
 
 export const projectPath = (project) => `/portfolio/${project.slug}`;
 

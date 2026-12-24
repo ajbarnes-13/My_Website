@@ -36,11 +36,13 @@ export function ProjectLayout({ project }) {
           <h1 className={styles.title}>{project.name}</h1>
           <div>
             <ul className="action-list">
+              {project.demoUrl && (
+                <li>
+                  <DemoButton project={project} />
+                </li>
+              )}
               <li>
-                <DemoButton project={project} />
-              </li>
-              <li>
-                <LiveAppButton project={project} secondary />
+                <LiveAppButton project={project} secondary={Boolean(project.demoUrl)} />
               </li>
             </ul>
             <p className="action-note">{project.accessNote}</p>

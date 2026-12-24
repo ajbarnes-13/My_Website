@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SiteAnalytics } from './components/SiteAnalytics';
-import { drMeowMeow, projects, sectionPath } from './data/projects';
+import { projectPath, projects, sectionPath } from './data/projects';
 import { resume } from './data/resume';
 import { site } from './data/site';
 import { RootLayout } from './layouts/RootLayout';
@@ -26,6 +26,8 @@ describe('route tree', () => {
       '/portfolio/dr-meow-meow',
       '/portfolio/dr-meow-meow/requirements',
       '/portfolio/dr-meow-meow/database',
+      '/portfolio/pentails',
+      '/portfolio/pentails/database',
       '/resume',
     ]);
   });
@@ -79,20 +81,34 @@ describe('page content', () => {
 });
 
 describe('ways forward', () => {
-  it.each(drMeowMeow.caseStudy.map((section) => [section.label, section]))(
-    'ends the %s section with a link to what comes next',
-    (_, section) => {
-      renderAt(sectionPath(drMeowMeow, section));
-      const pager = screen.getByRole('navigation', { name: 'Continue reading' });
-      const next = within(pager).getByRole('link', { name: /^Next:/ });
-      const index = drMeowMeow.caseStudy.indexOf(section);
-      const following = drMeowMeow.caseStudy[index + 1];
-      expect(next).toHaveAttribute(
-        'href',
-        following ? sectionPath(drMeowMeow, following) : '/portfolio',
-      );
-    },
-  );
+  it.each(
+    projects.flatMap((project) =>
+      project.caseStudy.map((section) => [project.name, section.label, project, section]),
+    ),
+  )('ends the %s %s section with a link to what comes next', (_name, _label, project, section) => {
+    renderAt(sectionPath(project, section));
+    const pager = screen.getByRole('navigation', { name: 'Continue reading' });
+    const next = within(pager).getByRole('link', { name: /^Next:/ });
+    const index = project.caseStudy.indexOf(section);
+    const following = project.caseStudy[index + 1];
+    expect(next).toHaveAttribute(
+      'href',
+      following ? sectionPath(project, following) : '/portfolio',
+    );
+  });
+
+  it.each(projects)('$name links to its site, and to a demo only if it has one', (project) => {
+    renderAt(projectPath(project));
+    const main = within(screen.getByRole('main'));
+    const liveName = new RegExp(`^${project.liveLabel ?? 'Live app'}`);
+    expect(main.getAllByRole('link', { name: liveName })[0]).toHaveAttribute(
+      'href',
+      project.liveUrl,
+    );
+    expect(main.queryAllByRole('link', { name: /^Try the demo/ }).length > 0).toBe(
+      Boolean(project.demoUrl),
+    );
+  });
 
   it('offers a retry and a way home when a page fails', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});

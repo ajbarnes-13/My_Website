@@ -1,5 +1,5 @@
 /** Per-page <title>/description metadata, attached to routes via `handle.meta`. */
-import { drMeowMeow } from '../data/projects';
+import { drMeowMeow, pentails } from '../data/projects';
 import { personJsonLd } from '../seo';
 
 export const homeMeta = {
@@ -37,5 +37,16 @@ export const drMeowMeowMeta = {
   database: {
     title: `${drMeowMeow.name}: Database Architecture`,
     description: `How the ${drMeowMeow.name} entity-relationship diagram evolved for normalization, data isolation and long-term record keeping.`,
+  },
+};
+
+export const pentailsMeta = {
+  overview: {
+    title: `${pentails.name} Case Study`,
+    description: `${pentails.name}: ${pentails.summary}`,
+  },
+  database: {
+    title: `${pentails.name}: Database Architecture`,
+    description: `How the ${pentails.name} database changed as the app grew: normalization, newspaper editions, undo and storing hashes instead of secrets.`,
   },
 };

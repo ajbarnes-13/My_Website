@@ -3,11 +3,11 @@ import { ExternalLink } from './ExternalLink';
 
 const buttonClass = (secondary) => (secondary ? 'button button--secondary' : 'button');
 
-/** Opens a project's live app. */
+/** Opens a project's live app, or its public site if the app isn't open yet. */
 export function LiveAppButton({ project, secondary = false }) {
   return (
     <ExternalLink className={buttonClass(secondary)} href={project.liveUrl}>
-      <span>Live app</span>
+      <span>{project.liveLabel ?? 'Live app'}</span>
     </ExternalLink>
   );
 }
